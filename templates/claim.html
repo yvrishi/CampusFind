@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Submit claim{% endblock %}
+{% block content %}
+<div class="eyebrow">ITEM RECOVERY · CLAIM QUEUE</div><h1>Submit a claim</h1><p class="lead">Describe how you can identify this item. A reviewer will verify the request.</p>
+<div class="claim-layout"><div class="match-source"><span class="type-chip found">FOUND ITEM</span><h2>{{ item.name }}</h2><p>{{ item.category }} · {{ item.location }} · {{ item.date }}</p><p>{{ item.description }}</p></div><form class="form-card" method="post"><label>Your name<input name="claimant" required placeholder="Name (demo data only)"></label><label>Contact detail<input name="contact" required placeholder="Demo email or phone"></label><label>Ownership proof<textarea name="proof" rows="4" required placeholder="Describe a unique feature or detail only the owner would know."></textarea></label><button class="btn btn-primary btn-full">Submit claim for review →</button><p class="form-footnote">Claims are processed in first-in, first-out order. Do not enter real sensitive information in a public demo.</p></form></div>
+{% endblock %}

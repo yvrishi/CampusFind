@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Claim review{% endblock %}
+{% block content %}
+<div class="eyebrow">AUTHORIZED REVIEWER</div><div class="page-heading"><div><h1>Claim review queue</h1><p class="lead">Review requests in FIFO order. Verify ownership evidence before deciding.</p></div><a class="btn btn-soft" href="{{ url_for('admin_logout') }}">Sign out</a></div>
+<div class="notice">Queue size in current session: {{ queue_size }}. The database pending list preserves FIFO order across server restarts.</div>
+<div class="table-wrap"><table><thead><tr><th>CLAIM</th><th>ITEM</th><th>CLAIMANT</th><th>CONTACT</th><th>OWNERSHIP PROOF</th><th>STATUS</th><th>DECISION</th></tr></thead><tbody>
+{% for c in claims %}<tr><td>#{{ c.id }}<small class="subline">{{ c.created_at }}</small></td><td>{{ c.item_name }} <small class="subline">Item #{{ c.item_id }}</small></td><td>{{ c.claimant }}</td><td>{{ c.contact }}</td><td class="proof-cell">{{ c.proof }}</td><td><span class="status-chip {{ c.status }}">{{ c.status }}</span></td><td>{% if c.status=='pending' %}<div class="decision-actions"><form method="post" action="{{ url_for('review_claim', claim_id=c.id, decision='approved') }}"><button class="btn btn-primary btn-small">Approve</button></form><form method="post" action="{{ url_for('review_claim', claim_id=c.id, decision='rejected') }}"><button class="btn btn-soft btn-small">Reject</button></form></div>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="7" class="empty-cell">No claims submitted yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

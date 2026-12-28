@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Potential matches{% endblock %}
+{% block content %}
+<div class="eyebrow">RULE-BASED MATCHING · HASH TABLE</div><h1>Potential matches</h1><p class="lead">Suggestions for the lost item below. A match is not proof of ownership.</p>
+<div class="match-source"><span class="type-chip lost">LOST ITEM</span><h2>{{ item.name }}</h2><p>{{ item.category }} · {{ item.location }} · {{ item.date }}</p></div>
+<div class="section-heading"><div><h2>{{ suggestions|length }} suggestion(s)</h2><p class="muted">Candidates retrieved from the category index and scored by simple rules.</p></div></div>
+{% for suggestion in suggestions %}<div class="match-card"><div class="match-score">{{ suggestion.score }}<small>score</small></div><div class="match-info"><span class="type-chip found">FOUND</span><h3>{{ suggestion.item.name }}</h3><p>{{ suggestion.item.category }} · {{ suggestion.item.location }} · {{ suggestion.item.date }}</p><div class="reason-list">{% for reason in suggestion.reasons %}<span>✓ {{ reason }}</span>{% endfor %}</div></div><a class="btn btn-primary" href="{{ url_for('claim', item_id=suggestion.item.id) }}">View claim →</a></div>{% else %}<div class="empty-state"><div class="empty-icon">✦</div><h3>No likely matches yet</h3><p>Try again when more found items are reported.</p></div>{% endfor %}
+<div class="notice">Reminder: the score only ranks possible matches. A reviewer must verify each claim before an item is marked returned.</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Reviewer login{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="eyebrow">RESTRICTED AREA</div><h1>Reviewer sign in</h1><p class="lead">Claim decisions must be made by an authorized reviewer.</p><form class="form-card" method="post"><label>Reviewer PIN<input type="password" name="pin" required placeholder="Enter reviewer PIN"></label><button class="btn btn-primary btn-full">Continue →</button><p class="form-footnote">Demo PIN: 2468. Set ADMIN_PIN as an environment variable before public deployment.</p></form></div>
+{% endblock %}

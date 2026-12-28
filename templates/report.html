@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if item is defined and item %}
+        Edit Item
+    {% else %}
+        Report {{ report_type|title }} Item
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="eyebrow">ITEM MANAGEMENT · LINKED LIST</div>
+
+<div class="page-heading">
+    <div>
+        <h1>
+            {% if item is defined and item %}
+                Edit item
+            {% else %}
+                Report a {{ report_type }} item
+            {% endif %}
+        </h1>
+
+        <p class="lead">
+            {% if item is defined and item %}
+                Update the details of this record.
+            {% else %}
+                Share a few details so the campus community can help.
+            {% endif %}
+        </p>
+    </div>
+
+    <a class="btn btn-soft" href="{{ url_for('items') }}">
+        ← Back to items
+    </a>
+</div>
+
+<div class="form-layout">
+
+    <form class="form-card" method="POST">
+
+        <div class="form-section-title">
+            <span class="step-number">01</span>
+            <div>
+                <h3>Item details</h3>
+                <p>Tell us what the item looks like.</p>
+            </div>
+        </div>
+
+        <label>
+            Item name
+            <input
+                type="text"
+                name="name"
+                required
+                maxlength="80"
+                placeholder="e.g. Blue water bottle"
+                value="{{ item.name if item is defined and item else '' }}"
+            >
+        </label>
+
+        <label>
+            Category
+            <select name="category" required>
+                <option value="">Choose a category</option>
+
+                {% for c in ['ID Card', 'Books', 'Electronics', 'Accessories', 'Bottle', 'Keys', 'Clothing', 'Other'] %}
+                    <option
+                        value="{{ c }}"
+                        {% if item is defined and item and item.category == c %}selected{% endif %}
+                    >
+                        {{ c }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Description
+            <textarea
+                name="description"
+                required
+                rows="4"
+                placeholder="Add colour, brand or identifying details..."
+            >{{ item.description if item is defined and item else '' }}</textarea>
+        </label>
+
+        <div class="form-section-title second">
+            <span class="step-number">02</span>
+            <div>
+                <h3>Where and when</h3>
+                <p>Help narrow down the search.</p>
+            </div>
+        </div>
+
+        <label>
+            Location
+            <input
+                type="text"
+                name="location"
+                required
+                placeholder="e.g. Central Library"
+                value="{{ item.location if item is defined and item else '' }}"
+            >
+        </label>
+
+        <label>
+            Date
+            <input
+                type="date"
+                name="date"
+                required
+                value="{{ item.date if item is defined and item else '' }}"
+            >
+        </label>
+
+        <button class="btn btn-primary btn-full" type="submit">
+            {% if item is defined and item %}
+                Save changes
+            {% else %}
+                Submit {{ report_type }} report
+            {% endif %}
+            →
+        </button>
+
+    </form>
+
+    <aside class="form-aside">
+
+        <div class="aside-illustration">✦</div>
+
+        <h3>
+            {% if report_type == 'lost' %}
+                Every detail helps.
+            {% else %}
+                You are doing a good thing.
+            {% endif %}
+        </h3>
+
+        <p>
+            {% if report_type == 'lost' %}
+                Include distinctive features and the last known location.
+                Potential matches are suggestions only and must be verified.
+            {% else %}
+                Please describe the item accurately.
+                The rightful owner will need to submit a claim and pass
+                reviewer verification.
+            {% endif %}
+        </p>
+
+        <div class="privacy-note">
+            ♧
+            <span>
+                Use synthetic information for public demonstrations.
+                Do not post sensitive personal details.
+            </span>
+        </div>
+
+    </aside>
+
+</div>
+
+{% endblock %}
