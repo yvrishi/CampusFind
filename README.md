@@ -42,7 +42,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open http://127.0.0.1:5000
+Open https://campusfind-xmis.onrender.com
 
 ## Reviewer login
 
@@ -112,12 +112,3 @@ Here `n` is the number of records, `k` the number of search results, `c` the num
 5. Matching is rule-based and does not prove ownership. Reviewer verification is mandatory.
 6. Performance timings vary by machine and should be repeated for reliable averages.
 
-## GitHub and deployment
-
-1. Create a GitHub repository named `CampusFind`.
-2. Commit the source code and README.
-3. For Render or an equivalent Python host, use build command `pip install -r requirements.txt`.
-4. Use start command `gunicorn app:app` only after adding `gunicorn` to requirements, or use the platform's supported Flask start command.
-5. Configure `SECRET_KEY` and `ADMIN_PIN` as environment variables.
-6. Configure persistent disk/database storage if the hosting platform's filesystem is ephemeral.
-7. Add the deployed public URL to this README.
