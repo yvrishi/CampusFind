@@ -55,7 +55,7 @@ Set a different PIN before deployment:
 - `DATABASE_PATH`: optional persistent database file path
 - `PORT`: hosting platform port
 
-Do not use the demo PIN or default secret in a public deployment. Configure environment variables in the hosting dashboard. Use synthetic data only in public demos.
+
 
 ## DSA implementations
 
