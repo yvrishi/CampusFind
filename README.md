@@ -44,17 +44,6 @@ python app.py
 
 Open https://campusfind-xmis.onrender.com
 
-## Reviewer login
-
-For local demonstration, the default reviewer PIN is `2468`.
-
-Set a different PIN before deployment:
-
-- `ADMIN_PIN`: reviewer PIN
-- `SECRET_KEY`: long random Flask session secret
-- `DATABASE_PATH`: optional persistent database file path
-- `PORT`: hosting platform port
-
 
 
 ## DSA implementations
